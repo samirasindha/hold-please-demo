@@ -118,7 +118,9 @@ window.fetch = async (url, o = {}) => {
 
 // ---------- What a visitor sees ----------
 let timer;
-const say = (text) => { const t = document.getElementById("toast"); t.textContent = text; clearTimeout(timer); timer = setTimeout(() => { if (t.textContent === text) t.textContent = ""; }, 4000); };
+const say = (text) => { const t = document.getElementById("toast"); t.textContent = text; clearTimeout(timer);
+  // An open book page covers everything else, so lift the message above it
+  t.popover = "manual"; t.style.cssText = "margin:0;top:auto;right:auto"; if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); timer = setTimeout(() => { if (t.textContent === text) t.textContent = ""; }, 4000); };
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a"); if (!a) return;
   if (a.href.startsWith(LINK)) { e.preventDefault(); say("In the real app, this opens the book at the library"); }
