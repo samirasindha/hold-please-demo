@@ -66,5 +66,4 @@ To use it on a phone, I run it on Render with a Turso database and a passcode. T
 
 - The lookups use the libraries' public catalog pages, not official APIs. A redesign can break one, so please keep the checks slow and for personal use.
 - It never asks for a library card number.
-- I built this with Claude. The idea, the design choices and the testing on my own reading list are mine, and Claude wrote most of the code.
 - Book details and covers come from [Open Library](https://openlibrary.org). The fonts, Jersey 15 and Nunito, use the SIL Open Font License.
