@@ -4,6 +4,8 @@ I kept saving books I wanted to read, then finding out none of my libraries had 
 
 **[Try the demo](https://samirasindha.github.io/hold-please-demo/)**. It uses a sample list and made-up library answers, so it never contacts a real library.
 
+![Hold Please demo: Dewey picks a book and finds it at the library](docs/demo.gif)
+
 Dewey, an orange pixel cat, runs the front desk.
 
 ## What it does
