@@ -1,0 +1,16 @@
+# Tells Render how to run Hold Please. The three settings are typed in on
+# Render's site, so none of them are in the code.
+services:
+  - type: web
+    name: hold-please
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /manifest.json
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: TURSO_DATABASE_URL, sync: false }
+      - { key: TURSO_AUTH_TOKEN, sync: false }
+      - { key: APP_PASSCODE, sync: false }
+      - { key: AMAZON_WISHLIST, sync: false }

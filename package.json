@@ -1,0 +1,23 @@
+{
+  "name": "hold-please",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "phone": "HOST=0.0.0.0 node server.js",
+    "check": "node check.js",
+    "upload": "node upload.js",
+    "test": "node --test",
+    "demo": "node demo/build.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Picks one book you can borrow right now, from your own reading list"
+}

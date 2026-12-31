@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hold Please</title>
+<meta name="theme-color" content="#ffe3ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="paw.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="paw-180.png">
+<meta name="apple-mobile-web-app-title" content="Hold Please">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Hold Please</a>
+  <button id="night" class="nightbtn" aria-label="Turn night mode on"></button>
+  <nav aria-label="Main">
+    <a href="#home">Front desk</a><a href="#shelf">My list</a><a href="#own">My shelf</a><a href="#add">Add</a><a href="#more">More</a>
+  </nav>
+</header>
+
+<main>
+  <section id="v-home">
+    <div class="room"><canvas id="room" role="img" aria-label="Dewey, an orange pixel cat, wearing a headset at the library front desk, with a bell, a mug and a lamp"></canvas><button id="bell" class="bell" aria-label="Ring the bell"></button><div class="bubble"><h1 id="headline">Hold please...</h1></div></div>
+    <div id="desk"></div>
+    <form id="quick" class="quick">
+      <label for="quick-q">Thinking of a specific book?</label>
+      <div class="row"><input id="quick-q" type="search" placeholder="Title, and author if you know it" autocomplete="off"><button class="go">Can I get it?</button></div>
+    </form>
+    <div id="quick-out" aria-live="polite"></div>
+  </section>
+
+  <section id="v-tonight" hidden><h1 class="pagehead" id="tonight-title">Read one tonight</h1><div class="out"></div></section>
+  <section id="v-listen" hidden><h1 class="pagehead">Listen to one now</h1><div class="out"></div></section>
+  <section id="v-take" hidden><h1 class="pagehead">Take one home</h1><div class="out"></div></section>
+
+  <section id="v-all" hidden>
+    <h1 class="pagehead">Everything on my list</h1>
+    <div class="bar">
+      <select id="where" aria-label="Library"><option value="">any library</option><option value="home">online only</option><option value="waco-1">Central</option><option value="waco-2">East Waco</option><option value="waco-3">South Waco</option><option value="waco-4">West Waco</option><option value="town">Town library</option></select>
+      <select id="formats" aria-label="Format"><option value="">any format</option><option value="print">print</option><option value="ebook">ebook</option><option value="audiobook">audiobook</option></select>
+    </div>
+    <p id="all-progress" class="progress"></p><div id="all-list"></div>
+  </section>
+
+  <section id="v-shelf" hidden>
+    <h1 class="pagehead">My list</h1>
+    <div class="bar">
+      <select id="status" aria-label="Show"><option value="want_to_read">Want to read</option><option value="reading">Reading</option><option value="finished">Finished</option><option value="dropped">Didn't finish</option><option value="">Everything</option></select>
+      <input id="shelf-q" type="search" placeholder="Find on my list" aria-label="Find on my list">
+      <select id="sort" aria-label="Sort by"><optgroup label="Sort by"><option value="recent">Recently added</option><option value="top">Top rated</option><option value="oldest">Oldest on my list</option><option value="title">Title, A to Z</option><option value="author">Author, A to Z</option></optgroup><optgroup label="Length"><option value="short">Shortest first</option><option value="long">Longest first</option></optgroup><optgroup label="Published"><option value="newest">Newest books</option><option value="classic">Oldest books</option></optgroup><optgroup label="More"><option value="soon">Easiest to get now</option><option value="rating">My rating</option><option value="done">Recently finished</option><option value="shuffle">Shuffle</option></optgroup></select>
+    </div>
+    <p id="sort-note" class="progress" aria-live="polite"></p>
+    <div id="bookcase" class="grid"></div>
+  </section>
+
+  <section id="v-own" hidden>
+    <h1 class="pagehead">My shelf</h1>
+    <p id="own-count" class="progress"></p>
+    <form id="own-add" class="quick">
+      <label for="own-q">Put a book on my shelf</label>
+      <div class="row"><input id="own-q" type="search" placeholder="Scan the barcode, or type a title" autocomplete="off"><button class="go">Add</button></div>
+      <label class="tick"><input id="own-read" type="checkbox">I've already read it</label>
+    </form>
+    <div id="own-out" aria-live="polite"></div>
+    <button id="own-choose" class="wide">Choose from books I've read</button>
+    <div class="bar" id="own-bar">
+      <select id="own-show" aria-label="Show"><option value="">All of them</option><option value="unread">Not read yet</option><option value="finished">Already read</option></select>
+      <select id="own-sort" aria-label="Sort by"><option value="recent">Recently added</option><option value="title">Title, A to Z</option><option value="author">Author, A to Z</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="rating">My rating</option></select>
+      <button id="own-pick">Pick one for me</button>
+    </div>
+    <div id="case" class="case"></div>
+    <div id="tobuy"></div>
+  </section>
+
+  <section id="v-add" hidden>
+    <h1 class="pagehead">Add a book</h1>
+      <form id="search" class="quick"><label for="search-q">Title, author or ISBN</label>
+        <div class="row"><input id="search-q" type="search" autocomplete="off"><button class="go">Search</button></div></form>
+    <div class="tools">
+      <button id="scan">Scan a barcode</button>
+      <button id="import">Import a file</button>
+      <button id="paste">Paste from Fable</button>
+      <input id="csv" type="file" accept=".csv,text/csv" hidden>
+    </div>
+    <p id="import-note" class="note">Import takes the file you download from Fable or Goodreads. You can import again any time, and Dewey shows you what's new before he adds anything.</p>
+    <div id="scanner" hidden><div id="camera"></div></div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section id="v-more" hidden>
+    <h1 class="pagehead">More</h1>
+    <div class="menu">
+      <a href="#all"><strong>Everything on my list</strong><span>What's ready, what's worth the wait, and what no library has</span></a>
+      <label class="pickone" for="night-mode"><strong>Night mode</strong><select id="night-mode"><option value="">Automatic, 9 PM to 5 AM</option><option value="on">Always on</option><option value="off">Always off</option></select></label>
+      <label class="tick"><input id="sound" type="checkbox"><span><strong>Bell sound</strong>Rings when a book you look up is available, and stays quiet at night</span></label>
+      <a href="/api/export.csv" download><strong>Download my list</strong><span>For Fable, use its Goodreads import and pick this file</span></a>
+    </div>
+  </section>
+</main>
+
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
